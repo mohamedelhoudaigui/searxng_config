@@ -1,0 +1,19 @@
+# searxng_config/searxng/settings.yml
+
+use_default_settings: true
+
+server:
+  limiter: false # Disable rate limiting for local development
+  secret_key: "lol_secret_what???"
+
+ui:
+  static_use_hash: false
+
+search:
+  formats:
+    - html
+    - json # Crucial for LangChain API access
+
+# Disable the redis dependency since we are not running it
+redis:
+  url: ""

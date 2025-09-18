@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./searxng_config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks:
+      - ai-network
+    depends_on:
+      - searxng
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    volumes:
+      - ./searxng_config/searxng:/etc/searxng:ro
+    networks:
+      - ai-network

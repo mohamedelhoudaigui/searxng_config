@@ -1,0 +1,5 @@
+# searxng_config/Caddyfile
+
+:80 {
+    reverse_proxy searxng:8080
+}
